@@ -1,0 +1,242 @@
+{
+  "strong1": {
+    "id": "6730311373",
+    "pp": 4224,
+    "p": 4494,
+    "title": "Сервопривод двухосевой, 12 В, с последовательным управлением и непрерывным вращением на 360 градусов / STS3250-C002",
+    "stock": 2000,
+    "avail": true,
+    "shop": "pinkberry",
+    "url": "https://www.ozon.ru/product/servoprivod-dvuhosevoy-12-v-s-posledovatelnym-upravleniem-i-nepreryvnym-vrashcheniem-na-360-gradusov-6730311373/"
+  },
+  "high3": {
+    "id": "4290103431",
+    "pp": 1924,
+    "p": 2025,
+    "title": "Сервомотор Waveshare 20 кг см ST3215-HS для шины с энкодером на 360 градусов.",
+    "stock": 17,
+    "avail": true,
+    "shop": "Julieta",
+    "url": "https://www.ozon.ru/product/servomotor-waveshare-20-kg-sm-st3215-hs-dlya-shiny-s-enkoderom-na-360-gradusov-4290103431/"
+  },
+  "driver8": {
+    "id": "5733111728",
+    "pp": 1148,
+    "p": 1209,
+    "title": "Waveshare ESP32 Серво драйвер. Расширительная плата с встроенным Wi Fi и Bluetooth / для серийных сервомоторов, для робототехники и DIY проектов",
+    "stock": 2000,
+    "avail": true,
+    "shop": "Aurora",
+    "url": "https://www.ozon.ru/product/waveshare-esp32-servo-drayver-rasshiritelnaya-plata-s-vstroennym-wi-fi-i-bluetooth-dlya-seriynyh-5733111728/"
+  },
+  "mux0": {
+    "id": "4903080004",
+    "pp": 213,
+    "p": 225,
+    "title": "Модуль I2C-мультиплексора CJMCU-9548 на базе TCA9548A / PCA9548A (8 каналов)",
+    "stock": 233,
+    "avail": true,
+    "shop": "КрыльяЛинк Электро",
+    "url": "https://www.ozon.ru/product/modul-i2c-multipleksora-cjmcu-9548-na-baze-tca9548a-pca9548a-8-kanalov-4903080004/"
+  },
+  "lab0": {
+    "id": "5751917422",
+    "pp": 5430,
+    "p": 6034,
+    "title": "лабораторный блок питания, регулируемый источник постоянного тока (30 В, 10 А)",
+    "stock": 348,
+    "avail": true,
+    "shop": "JOYCHOU",
+    "url": "https://www.ozon.ru/product/laboratornyy-blok-pitaniya-reguliruemyy-istochnik-postoyannogo-toka-30-v-10-a-5751917422/"
+  },
+  "v181": {
+    "id": "6405661831",
+    "pp": 242,
+    "p": 269,
+    "title": "FYTCB Силиконовый медный кабель 18 AWG (красный+черный по 2м)",
+    "stock": 89,
+    "avail": true,
+    "shop": "zzz",
+    "url": "https://www.ozon.ru/product/fytcb-silikonovyy-mednyy-kabel-18-awg-krasnyy-chernyy-po-2m-6405661831/"
+  },
+  "stop1": {
+    "id": "5590244830",
+    "pp": 152,
+    "p": 168,
+    "title": "Кнопка аварийного останова с фиксацией, выключатель кнопка стоп \"грибок\", LAY37, 40мм, 1NO+1NC, 10A 660V, поворотный сброс",
+    "stock": 364,
+    "avail": true,
+    "shop": "Возвышение Тех",
+    "url": "https://www.ozon.ru/product/knopka-avariynogo-ostanova-s-fiksatsiey-vyklyuchatel-knopka-stop-gribok-lay37-40mm-1no-1nc-10a-660v-5590244830/"
+  },
+  "cont0": {
+    "id": "5413040513",
+    "pp": 258,
+    "p": 272,
+    "title": "5264-3pin кабели сервоприводов, обеспечивающие надежную передачу сигнала и питания между контроллером и сервоприводами / для серий st/sc/cf, радиоуправляемых моделей и diy проектов.",
+    "stock": 1426,
+    "avail": true,
+    "shop": "Vsin",
+    "url": "https://www.ozon.ru/product/5264-3pin-kabeli-servoprivodov-obespechivayushchie-nadezhnuyu-peredachu-signala-i-pitaniya-5413040513/"
+  },
+  "switch2": {
+    "id": "1363291031",
+    "pp": 201,
+    "p": 208,
+    "title": "2шт!(KW11-3Z-B).Микропереключатель( микровыключатель) с пластинкой",
+    "stock": 87,
+    "avail": true,
+    "shop": "Alla",
+    "url": "https://www.ozon.ru/product/2sht-kw11-3z-b-mikropereklyuchatel-mikrovyklyuchatel-s-plastinkoy-1363291031/"
+  },
+  "micro5": {
+    "id": "6421732029",
+    "pp": 202,
+    "p": 225,
+    "title": "Кабель UVUE передачи данных USB-C шнур для быстрой зарядки 3А, 1 м",
+    "stock": 789,
+    "avail": true,
+    "shop": "UVUE",
+    "url": "https://www.ozon.ru/product/kabel-uvue-peredachi-dannyh-usb-c-shnur-dlya-bystroy-zaryadki-3a-1-m-6421732029/"
+  },
+  "fuse20": {
+    "id": "2633664130",
+    "pp": 265,
+    "p": 293,
+    "title": "Держатель для автомобильного предохранителя Стандарт 4 штуки",
+    "stock": 716,
+    "avail": true,
+    "shop": "PAN_STORE",
+    "url": "https://www.ozon.ru/product/derzhatel-dlya-avtomobilnogo-predohranitelya-standart-4-shtuki-2633664130/"
+  },
+  "cap0": {
+    "id": "4249864607",
+    "pp": 214,
+    "p": 238,
+    "title": "Алюминиевый электролитический конденсатор 1000 мкФ 25В Low ESR, JB Capacitors JRC, 5 шт.",
+    "stock": 81,
+    "avail": true,
+    "shop": "Импульс",
+    "url": "https://www.ozon.ru/product/alyuminievyy-elektroliticheskiy-kondensator-1000-mkf-25v-low-esr-jb-capacitors-jrc-5-sht-4249864607/"
+  },
+  "esp1": {
+    "id": "3538005705",
+    "pp": 1000,
+    "p": 1105,
+    "title": "Отладочная плата ESP32-S3-DevKitC-1 N16R8, Wi-Fi + Bluetooth, USB-C, для Arduino / ESP-IDF / MicroPython",
+    "stock": 795,
+    "avail": true,
+    "shop": "РадиоСтек",
+    "url": "https://www.ozon.ru/product/otladochnaya-plata-esp32-s3-devkitc-1-n16r8-wi-fi-bluetooth-usb-c-dlya-arduino-esp-idf-micropython-3538005705/"
+  },
+  "b6080": {
+    "id": "748129091",
+    "pp": 492,
+    "p": 543,
+    "title": "Подшипник 608-ZZ (80018) размер 8x22x7 Комплект 10 шт",
+    "stock": 165,
+    "avail": true,
+    "shop": "Магазин БРАМИ",
+    "url": "https://www.ozon.ru/product/podshipnik-608-zz-80018-razmer-8x22x7-komplekt-10-sht-748129091/"
+  },
+  "b680": {
+    "id": "1414585941",
+    "pp": 563,
+    "p": 626,
+    "title": "Подшипник SKF 61807 2RS1 (35x47x7) (6807 2RS) Made in italy",
+    "stock": 9,
+    "avail": true,
+    "shop": "Podshipnik Market",
+    "url": "https://www.ozon.ru/product/podshipnik-skf-61807-2rs1-35x47x7-6807-2rs-made-in-italy-1414585941/"
+  },
+  "pin50": {
+    "id": "1313603445",
+    "pp": 206,
+    "p": 225,
+    "title": "Штифт цилиндрический 5x60 DIN 7 ГОСТ 3128-70 2 шт.",
+    "stock": 10,
+    "avail": true,
+    "shop": "ИЗ-Метиз",
+    "url": "https://www.ozon.ru/product/shtift-tsilindricheskiy-5x60-din-7-gost-3128-70-2-sht-1313603445/"
+  },
+  "sl50": {
+    "id": "1430413121",
+    "pp": 402,
+    "p": 446,
+    "title": "Втулка бронзографтиовая 5x8x10 мм универсальная - 1 штука",
+    "stock": 209,
+    "avail": true,
+    "shop": "AktuAll",
+    "url": "https://www.ozon.ru/product/vtulka-bronzograftiovaya-5x8x10-mm-universalnaya-1-shtuka-1430413121/"
+  },
+  "spring57": {
+    "id": "2899071272",
+    "pp": 150,
+    "p": 164,
+    "title": "Набор пружин сжатия 0,8х8х30х12; 10 шт.",
+    "stock": 104,
+    "avail": true,
+    "shop": "Город пружин",
+    "url": "https://www.ozon.ru/product/nabor-pruzhin-szhatiya-0-8h8h30h12-10-sht-2899071272/"
+  },
+  "bolt351": {
+    "id": "5456621680",
+    "pp": 161,
+    "p": 177,
+    "title": "Винт DIN 965 М3х35 с потайной головкой 20 шт, нержавеющая сталь А2",
+    "stock": 169,
+    "avail": true,
+    "shop": "КРЕПГАРАНТ",
+    "url": "https://www.ozon.ru/product/vint-din-965-m3h35-s-potaynoy-golovkoy-20-sht-nerzhaveyushchaya-stal-a2-5456621680/"
+  },
+  "scale1": {
+    "id": "3199719221",
+    "pp": 255,
+    "p": 283,
+    "title": "Тензодатчик измерения веса до 10 кг и модуль АЦП HX711",
+    "stock": 97,
+    "avail": true,
+    "shop": "КрыльяЛинк Электро",
+    "url": "https://www.ozon.ru/product/tenzodatchik-izmereniya-vesa-do-10-kg-i-modul-atsp-hx711-3199719221/"
+  },
+  "stages0": {
+    "id": "1363291031",
+    "pp": 201,
+    "p": 208,
+    "title": "2шт!(KW11-3Z-B).Микропереключатель( микровыключатель) с пластинкой",
+    "stock": 86,
+    "avail": true,
+    "shop": "Alla",
+    "url": "https://www.ozon.ru/product/2sht-kw11-3z-b-mikropereklyuchatel-mikrovyklyuchatel-s-plastinkoy-1363291031/"
+  },
+  "mount0": {
+    "id": "2777017490",
+    "pp": 1016,
+    "p": 1110,
+    "title": "Конструкционный алюминиевый профиль 40х40, паз 8мм, длина 500мм, без покрытия - 1 шт.",
+    "stock": 1938,
+    "avail": true,
+    "shop": "Logoto",
+    "url": "https://www.ozon.ru/product/konstruktsionnyy-alyuminievyy-profil-40h40-paz-8mm-dlina-500mm-bez-pokrytiya-1-sht-2777017490/"
+  },
+  "rails0": {
+    "id": "5087125051",
+    "pp": 1015,
+    "p": 1100,
+    "title": "Миниатюрная линейная направляющая MGN12 длиной 30 см с удлинённой кареткой MGN12H 45,4 27 13 мм для 3D-принтера, ЧПУ и автоматики",
+    "stock": 518,
+    "avail": true,
+    "shop": "Sola Gallery",
+    "url": "https://www.ozon.ru/product/miniatyurnaya-lineynaya-napravlyayushchaya-mgn12-dlinoy-30-sm-s-udlinennoy-karetkoy-mgn12h-45-4-27-5087125051/"
+  },
+  "ads12": {
+    "id": "6663125675",
+    "pp": 192,
+    "p": 213,
+    "title": "AS5600 магнитный энкодер, датчик угла поворота 360, 12 бит, I2C, с магнитом",
+    "stock": 144,
+    "avail": true,
+    "shop": "Kolechko shop",
+    "url": "https://www.ozon.ru/product/as5600-magnitnyy-enkoder-datchik-ugla-povorota-360-12-bit-i2c-s-magnitom-6663125675/"
+  }
+}
