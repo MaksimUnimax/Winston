@@ -1,0 +1,166 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Винстон Мини · Первые шаги</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ec;color:#162f32;font:16px/1.6 system-ui,Arial,sans-serif;margin:0}main{max-width:910px;margin:0 auto;padding:24px 20px}
+h1{font-size:clamp(34px,6vw,48px);line-height:1.04;letter-spacing:-1.3px;margin:0 0 15px}p{margin:0 0 16px}
+.head{padding:27px 28px 14px;border-radius:20px;background:#102e31;color:white;margin-bottom:20px}a{color:#006a59;text-underline-offset:3px}a:hover{color:#ad5424} .head a{color:#b4f7dc;font-weight:600}.head a:first-child{display:inline-block;background:#ffcf74;color:#162f32;padding:10px 14px;border-radius:10px;text-decoration:none;margin-bottom:10px}.head p:last-child{margin:4px 0}
+details{margin:0 0 10px;padding:0 24px;border-radius:15px;background:white}details[open]{padding-bottom:10px}
+summary{font-size:19px;font-weight:700;line-height:1.45;padding:18px 0;cursor:pointer}summary::marker{color:#0d806b}li{margin:0 0 10px}ol{padding-left:22px}
+img,svg{max-width:100%;height:auto;display:block;margin:10px auto 22px;border-radius:16px}img{width:440px}
+pre{background:#113237;color:#f8efd9;border-radius:9px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}code{font:14px/1.55 ui-monospace,Consolas,monospace;font-variant-ligatures:none}p code,li code{background:#e8f4ec;padding:2px 4px;overflow-wrap:anywhere}table{width:100%;font-size:14px;border-collapse:collapse;text-align:left}td,th{padding:10px 6px;border-bottom:1px solid #e2e8de;vertical-align:top}th{background:#e5efeb}.scroll{overflow:auto;margin-bottom:15px}
+@media(max-width:650px){body{font-size:15px}main{padding:14px 10px}.head,details{padding-left:16px;padding-right:16px}summary{font-size:17px}table{min-width:500px}}
+@media print{body{background:#fff;font-size:10pt}details{display:block;padding:0}.head,pre{color:#102e31;background:white}.head a{color:#102e31}summary{break-after:avoid}tr,img,pre,svg{break-inside:avoid}main{padding:0}img{width:280px}}
+</style></head><body><main><div class="head"><h1>Винстон Мини</h1>
+<p>Настольная голова робопса. За первую пробу ты выбираешь цель, меняешь чувствительность и смотришь, когда система должна прекратить слежение. Если захочется продолжить, тот же интерфейс подключается к Raspberry Pi. <strong>Сегодня можно потратить 0 руб..</strong></p>
+<p><a href="Winston-Mini.html">Открыть пробу</a> · <a href="Winston-Stand.3mf">Модель для Bambu Studio</a> · <a href="cad/Winston-Stand.step">Сборка STEP</a></p>
+<p>В архиве сначала нажми «Извлечь всё», затем открой <strong>START.html</strong>. На GitHub нажми <strong>Download raw file</strong> для HTML или 3MF. Указанные в тексте интервалы времени — ориентиры для знакомства с проектом.</p></div><details open><summary>1. Попробуй за десять минут</summary><ol>
+<li>Открой <strong>Winston-Mini.html</strong> в Chrome или Edge на компьютере. Микрофон не нужен. Если ты в предпросмотре, скачай файл и открой локальную копию.</li>
+<li>Потяни красный мяч мышкой. Влево — щенок смотрит влево, вправо — вправо. Под мячом есть ползунок. При фокусе на нём можно нажимать стрелки.</li>
+<li>Выставь <strong>зону покоя 10%</strong>. Перемести мяч немного вправо, чтобы увидеть около <strong>+9°</strong>. Оставь его там. Переведи зону покоя на <strong>40%</strong>. Угол должен стать <strong>0°</strong>. Верни 10%. Щенок снова посмотрит вправо. Ты только что изменил правило управления.</li>
+<li>Если есть веб-камера, нажми <strong>«Попробовать с веб-камерой»</strong> и разреши доступ. Покажи ей одну красную крышку или широкую деталь из PLA. Убери остальные красные вещи из кадра. Попробуй найти ширину зоны, при которой удобнее удерживать взгляд неподвижным. Убери предмет. Ожидай «Цель пропала».</li>
+<li>Нажми <strong>«Стоп»</strong>. Индикатор вернётся к нулю, страница освободит камеру. Меняй вкладку только после проверки, при скрытии страницы опыт тоже останавливается.</li>
+</ol>
+<p><strong>На этом уже можно закончить.</strong> Хороший признак интереса — желание через некоторое время самостоятельно поменять настройку и снова проверить результат. Если хочется только распечатать мордочку, можно сделать один шаг 3 и на этом остановиться.</p>
+<p>Если камера занята, закрой другие программы с видео. При запрете доступа проверь значок разрешений в строке адреса. Режим с мячом работает и без камеры. Цветовой режим находит среднюю позицию всех ярко-красных участков. Лица ищет режим из следующего раздела.</p></details><details><summary>2. Проверь распознавание лица на своём ПК</summary><p>Это дополнительная бесплатная проба с обычной веб-камерой. В ней используется <strong>та же программа и та же модель OpenCV</strong>, которые затем запустятся на Raspberry Pi. Можно пропустить, если на компьютере нет камеры.</p>
+<p>В Windows открой распакованную папку, где лежат <strong>mini.py</strong> и <strong>Winston-Mini.html</strong>. Щёлкни по строке пути Проводника, набери <code>powershell</code> и нажми Enter. Для команд ниже нужен <a href="https://www.python.org/downloads/windows/">Python 3.12 для Windows x64</a> с командой <code>py</code>. Сначала закрой вкладку с цветовым опытом. Устанавливай пакеты только в папку опыта. Интернет нужен для установки.</p>
+<pre><code class="language-powershell">py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install opencv-python-headless==4.12.0.88
+.\.venv\Scripts\python.exe mini.py --source pc
+</code></pre>
+<p>Оставь окно открытым. Введи в браузере <strong>http://127.0.0.1:8844/</strong>. Нажми «Смотри». Первое включение может занять несколько секунд. Проверь сценарий из пункта 7. Чтобы закончить, нажми «Стоп», затем в терминале <strong>Ctrl+C</strong>. При следующем запуске нужна только последняя команда. Если Windows не находит <code>py</code>, проверь установленную версию через <code>py -0p</code>. Для этого опыта можно выбрать уже установленную версию Python 3.11 или 3.13, заменив номер в первой строке.</p></details><details><summary>3. Напечатай маленькую подставку</summary><p><img alt="Вид собранной подставки. Объектив ставится в круглый проём на месте носа" src="stand.png" /></p>
+<p>На рисунке показана модель без электроники. Для наглядности рельеф выделен цветом. Достаточно одного цвета PLA. Размер собранной подставки <strong>99,5 × 89,5 × 64 мм</strong> по ширине, высоте и глубине. Raspberry Pi лежит отдельно.</p>
+<ol>
+<li>В Bambu Studio создай пустой проект и перетащи <strong>Winston-Stand.3mf</strong>. Импортируй геометрию в миллиметрах, сохрани отдельные объекты и масштаб 100%. Должны появиться мордочка рельефом вверх и две одинаковые ножки, лежащие на боку. Файл содержит только геометрию.</li>
+<li>Для обычной конфигурации выбери <strong>Bambu Lab A1</strong>, сопло <strong>0,4 мм</strong>, фактически установленную пластину и PLA по катушке. Если стоит 0,2 мм, выбери соответствующий профиль. Для 0,4 мм начни со слоя <strong>0,20 мм</strong>, трёх стенок и 15% заполнения. Поддержки выключи.</li>
+<li>Нажми <strong>Slice plate → Preview</strong>. Осмотри слои 1–3, круглое окно, две щели по бокам и оба паза в ножках. Они должны оставаться открытыми. Справа посмотри расчёт времени и граммов, затем реши, печатать ли. Если печатаешь, <strong>Print plate</strong>, проверь катушку и первый слой. Дай пластине остыть.</li>
+<li>Поставь ножки вдоль стола пазами вверх, примерно на 50 мм друг от друга по центрам. Вставь прямой нижний край мордочки в оба паза до упора, рельефом к себе. Номинальная толщина края 2,8 мм, ширина паза 3,2 мм. Не дави. Если болтается, подложи тонкую полоску бумаги. Если туго, сначала проверь наплыв первого слоя. Не меняй весь масштаб.</li>
+<li>Если камера уже есть, сначала проверь картинку по пунктам 5–7. Затем обесточь Pi. Примерь камеру сзади, линзой в круглое окно Ø24 мм. Совмести оптическую ось с центром. Для примерки зафиксируй свободные края платы бумажной лентой без натяга. Не заклеивай линзу, шлейф, контакты и компоненты. Не подвешивай Pi на кабеле. При несовпадении формы оставь камеру на отдельной опоре и измерь её плату.</li>
+</ol>
+<p>Признак успеха — мордочка стоит сама, края отверстия не попадают в кадр, свободный шлейф не тянет её назад. Две боковые щели оставлены под возможное мягкое крепление. Обмеры конкретной камеры и проверка устойчивости на столе ещё нужны.</p></details><details><summary>4. Что покупать, если захочется продолжить</summary><p>Цены Ozon в рублях из двух ценовых полей карточек за 26.12.2026, регион выдачи Москва. В расчёте нет доставки. Перед заказом сверяй модификацию, фактическую цену и комплектность. Ничего заранее заказывать для пунктов 1–3 не требуется, если есть PLA.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>По одной штуке</th>
+<th>Артикул Ozon</th>
+<th style="text-align: right;">Цена, руб.</th>
+<th>Что проверить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.ozon.ru/product/mikrokompyuter-raspberry-pi-3-model-b-1gb-wifi-bluetooth-3210256049/">Raspberry Pi 3 Model B, 1 ГБ</a></td>
+<td>3210256049</td>
+<td style="text-align: right;">5 566–6 185</td>
+<td>Фото самой платы 3B, Wi-Fi 2,4 ГГц, CSI. Если есть возможность, возьми плату на время</td>
+</tr>
+<tr>
+<td><a href="https://www.ozon.ru/product/kamera-dlya-raspberry-pi-ov5647-interfeysom-csi-95-5-mp-3396679447/">Камера OV5647 CSI, 5 Мп, 95°</a></td>
+<td>3396679447</td>
+<td style="text-align: right;">1 172–1 302</td>
+<td>Проси фото комплекта. Нужен модуль для Pi 3 со шлейфом 15 на 15 контактов</td>
+</tr>
+<tr>
+<td><a href="https://www.ozon.ru/product/5v-3a-adapter-pitaniya-s-knopkoy-pereklyucheniya-micro-usb-port-bystroe-zaryadnoe-ustroystvo-dlya-1675579407/">Блок питания 5 В, 3 А, Micro-USB</a></td>
+<td>1675579407</td>
+<td style="text-align: right;">430–453</td>
+<td>Выбери подходящую сетевую вилку. Подойдёт имеющийся качественный источник для Pi 3</td>
+</tr>
+<tr>
+<td><a href="https://www.ozon.ru/product/smartbuy-high-speed-32-gb-karta-pamyati-microsdhc-s-adapterom-sb32gbsdcl10-01le-chernaya-248013786/">SmartBuy microSDHC 32 ГБ</a></td>
+<td>248013786</td>
+<td style="text-align: right;">564–576</td>
+<td>Подойдёт своя исправная пустая карта. Запись ОС сотрёт содержимое</td>
+</tr>
+<tr>
+<td><strong>Итого за четыре позиции</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>7 732–8 516</strong></td>
+<td>При наличии питания и карты останутся плата и камера за 6 738–7 487 руб.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если шлейфа нет, нужен <a href="https://www.ozon.ru/product/shleyf-dlya-kamery-raspberry-pi-50-sm-15pin-1008385223/">CSI 15 на 15</a> за 545–605 руб.. Если компьютер не читает microSD и нет гнезда под SD с переходником, добавь <a href="https://www.ozon.ru/product/kartrider-usb-3-0-dlya-micro-sd-sd-perehodnik-dlya-karty-pamyati-adapter-dlya-fleshki-mikro-1695101775/">USB-картридер</a> за 221–246 руб.. Итого со всеми шестью позициями <strong>8 498–9 367 руб.</strong>. Для модулей с надписью Zero или Pi 5 часто продают другой шлейф.</p>
+<p>Готовый вопрос продавцу камеры — «Подтвердите, пожалуйста, что в комплекте есть плата OV5647, совместимая с Raspberry Pi 3B, и шлейф CSI с 15 контактами на каждом конце. Можно фото обеих сторон платы, шлейфа и габариты платы с объективом?»</p>
+<p>На пробе нет сервопривода, высоких токов двигателя, аккумулятора, отдельной платы управления, пайки и силовых деталей. Более дешёвые предложения Pi с противоречивой категорией «USB-концентратор» в сумму не включены. Вся покупка опциональна.</p></details><details><summary>5. Когда придут плата и камера</summary><svg viewBox="0 0 740 254" role="img" aria-label="Схема соединений камеры, питания и Raspberry Pi 3B" xmlns="http://www.w3.org/2000/svg">
+<rect width="740" height="254" rx="14" fill="#eaf3ed"/>
+<g font-family="Arial,sans-serif" font-size="16" text-anchor="middle" fill="#173536">
+<rect x="28" y="52" width="146" height="72" rx="12" fill="#ffce7e"/><text x="101" y="81" font-weight="bold">5 В · 3 А</text><text x="101" y="104">Micro-USB</text>
+<rect x="237" y="21" width="260" height="158" rx="17" fill="#1b5b51"/><text x="367" y="56" fill="white" font-size="20" font-weight="bold">Raspberry Pi 3B</text>
+<path d="M174 88H247M364 167V197H586V141" fill="none" stroke="#23786a" stroke-width="8" stroke-linejoin="round"/>
+<rect x="225" y="76" width="37" height="24" rx="4" fill="#ffc76d"/>
+<text x="319" y="94" fill="white">Питание</text>
+<rect x="263" y="133" height="34" width="56" fill="#b5cec7" rx="5"/><text x="291" y="156" font-size="14">HDMI</text>
+<rect x="323" y="133" height="34" width="83" fill="#ffce7e" rx="5"/><text x="364" y="156" font-size="14" font-weight="bold">CAMERA</text>
+<rect x="410" y="133" height="34" width="63" fill="#b5cec7" rx="5"/><text x="441" y="156" font-size="14">Аудио</text>
+<rect x="542" y="52" width="88" height="94" rx="9" fill="#254044"/><circle cx="586" cy="94" r="30" fill="#b5cec7"/><circle cx="586" cy="94" r="23" fill="#102b30"/><circle cx="595" cy="86" r="6" fill="#faecd1"/>
+<text x="628" y="32" font-weight="bold">Камера OV5647</text><text x="480" y="226">Шлейф CSI · 15 на 15 контактов</text>
+<text x="121" y="175" font-size="15" font-weight="bold">Сначала шлейф.</text><text x="122" y="197" font-size="15">Потом питание.</text>
+</g></svg><p><strong>Разложи на столе</strong> Pi 3B, камеру, шлейф, карту и питание. Сравни обозначение модели и портов с заказом. Держи платы за края. Работай на сухой непроводящей поверхности. Сначала подготовь ОС на компьютере.</p>
+<ol>
+<li>Установи <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>. Вставь в ПК пустую microSD. Выбери Raspberry Pi 3, затем Raspberry Pi OS Lite. Подойдёт актуальный совместимый 64-битный образ. В поле накопителя дважды проверь, что выбрана именно эта карта. Запись очистит её.</li>
+<li>В настройках образа задай имя устройства <code>winston</code>, логин <code>maker</code>, свой уникальный пароль, фактическую страну и свою сеть Wi-Fi 2,4 ГГц. В разделе удалённого доступа включи SSH с входом по паролю. Работай в своей домашней сети. Открывать порты на роутере не нужно. Запиши образ, дождись проверки и извлеки карту.</li>
+<li>Отключи питание Pi. Найди плоский разъём <strong>CAMERA</strong> между HDMI и круглым аудиогнездом. Второй, с надписью <strong>DISPLAY</strong>, оставь свободным. Убедись, что шлейф 15-контактный на обоих концах. Аккуратно приподними подвижную планку за оба края. Вставь ленту ровно, контактами от планки. Опусти её с двух сторон. У обычной платы камеры контакты шлейфа обращены к плате камеры. У совместимых модулей сверь расположение контактов по разъёму и инструкции продавца. Не перегибай ленту.</li>
+<li>Вставь microSD в слот снизу. Подключи питание Micro-USB к Pi. Камера получает питание по шлейфу. Отдельных проводов к GPIO не нужно. Никогда не переставляй шлейф под питанием.</li>
+<li>Дай системе несколько минут на первый старт. Подключи ПК к той же домашней сети. В PowerShell из папки с файлами выполни следующую команду.</li>
+</ol>
+<pre><code class="language-powershell">ssh maker@winston.local
+</code></pre>
+<p>Подтверди первое подключение только к своей плате. Введи пароль. Символы пароля в терминале не показываются. Если <code>winston.local</code> не находится, узнай адрес устройства winston в списке клиентов своего роутера и подставь его вместо <code>winston.local</code> во всех командах.</p></details><details><summary>6. Проверь камеру и запусти программу</summary><p>В открывшемся терминале Raspberry Pi по одной строке выполни следующие команды. Сначала проверь название платы. Установка пакетов потребует интернета.</p>
+<pre><code class="language-bash">cat /proc/device-tree/model
+sudo apt update
+sudo apt install -y --no-install-recommends python3-picamera2 python3-opencv opencv-data rpicam-apps-lite
+rpicam-hello --list-cameras
+</code></pre>
+<p>Успех — в списке есть строка <code>0 : ov5647</code> с описанием режимов. Если доступна полная версия rpicam-apps и камера уже определяется, её можно оставить, пропустив rpicam-apps-lite. Если камера не найдена, дай команду <code>sudo poweroff</code>, дождись завершения работы, отключи питание, проверь порт CAMERA, ориентацию шлейфа и оба фиксатора. Если не помогло, сохрани точный вывод и фото модуля. Не подключай к GPIO дополнительные напряжения.</p>
+<p>Вернись на ПК командой <code>exit</code>. Теперь в том же окне PowerShell скопируй два файла, затем снова войди на Pi с локальным туннелем.</p>
+<pre><code class="language-powershell">scp .\mini.py .\Winston-Mini.html maker@winston.local:
+ssh -L 127.0.0.1:8844:127.0.0.1:8844 maker@winston.local
+</code></pre>
+<p>В терминале Pi запусти программу.</p>
+<pre><code class="language-bash">python3 mini.py
+</code></pre>
+<p>В браузере <strong>на ПК</strong> открой <strong>http://127.0.0.1:8844/</strong>. Справа вверху должна стоять надпись «Raspberry Pi · CSI». Нажми <strong>«Смотри»</strong>. Обработка выполняется на самой Pi. Картинка идёт в браузер через SSH. Файлы с кадрами программа не создаёт. После установки интернет не требуется, домашняя сеть нужна для управления.</p>
+<p>Если вместо камеры виден красный мяч, ты открыл файл с диска. Введи именно адрес выше. Если порт занят, закрой пробный сервер из шага 2 через Ctrl+C. При ошибке захвата проверь вывод Python и закрой остальные программы, которые используют камеру.</p></details><details><summary>7. Прими результат</summary><p>Поставь камеру на уровне лица при хорошем рассеянном свете. Для начала сядь примерно в полуметре от неё, настрой положение и фокус по изображению. Смотри прямо. Кадр выводится без зеркального отражения.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Что видно в браузере</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Покажи одно лицо в центре</td>
+<td>Рамка на лице, «Вижу по центру», 0°</td>
+</tr>
+<tr>
+<td>Медленно смести лицо в левую часть кадра</td>
+<td>Рамка слева, угол со знаком минус</td>
+</tr>
+<tr>
+<td>Перемести его вправо</td>
+<td>Рамка справа, угол со знаком плюс</td>
+</tr>
+<tr>
+<td>Уйди из кадра</td>
+<td>«Цель пропала», расчётный угол 0°</td>
+</tr>
+<tr>
+<td>Покажи два лица</td>
+<td>Когда детектор видит оба лица, появляются две рамки и угол 0°</td>
+</tr>
+<tr>
+<td>Нажми «Стоп»</td>
+<td>Изображение исчезает, камера освобождается, угол 0°</td>
+</tr>
+</tbody>
+</table></div>
+<p>Проверь три прохода слева направо. Попробуй отрегулировать зону покоя. Перед решением о механике запиши, где пропадает рамка и хочется ли самому продолжить. Если лицо теряется, придвинься, повернись прямо и убери яркое окно за спиной. Каскад OpenCV может пропускать лица и ошибочно срабатывать на предметы. Он не узнаёт владельца. «Смотри» и «Стоп» — кнопки. Голос и управление мотором в этой версии отсутствуют.</p>
+<p>Для выключения нажми <strong>«Стоп»</strong>, в терминале нажми <strong>Ctrl+C</strong>, на Pi выполни <code>sudo poweroff</code>. Дождись остановки, затем отключи питание.</p></details><details><summary>8. Что переносится в большого Винстона</summary><p>Переносится работа с Linux, CSI, камерой, локальной моделью, положением цели, командами, потерей цели и настройкой чувствительности. На экране показан условный угол до ±30°. Это проверка алгоритма, который позднее можно связать с одним приводом по горизонтали. Для настоящего движения понадобится крепление, отдельное питание привода, ограничение скорости и угла, обработка остановки и проверка реакции при обрыве связи. Ноль на экране не является безопасной командой на реальный мотор. Тормоза, способность ходить и запас усилия на лестнице проверяются отдельно.</p>
+<p><strong>Проверки до отправки.</strong> Геометрия трёх деталей проверена на замкнутость сеток, в собранном положении нет взаимного проникновения тел. Интерфейс проверен в Chromium, включая тестовый видеопоток. OpenCV на компьютере отработал на пяти подготовленных тестовых кадрах. Это не измерение частоты кадров на Raspberry Pi. Физической печати, примерки камеры и пуска на плате ещё не было.</p>
+<p><a href="https://www.raspberrypi.com/products/raspberry-pi-3-model-b/">Плата Pi 3B</a> · <a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">Подготовка системы</a> · <a href="https://www.raspberrypi.com/documentation/computers/camera_software.html">Подключение камеры и команды rpicam</a> · <a href="https://github.com/raspberrypi/picamera2">Picamera2</a> · <a href="https://packages.debian.org/trixie/all/opencv-data/filelist">Модели OpenCV для Debian</a></p>
+<p>В папке cad лежат STEP и исходник подставки. Только для изменения модели понадобится CadQuery. Скрипт stand.py при запуске перезаписывает 3MF и STEP в комплекте. На Raspberry Pi этот скрипт запускать не надо.</p></details></main><script>
+let expanded=[];window.addEventListener('beforeprint',()=>{expanded=[...document.querySelectorAll('details:not([open])')];expanded.forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>expanded.forEach(d=>d.open=false));
+</script></body></html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Винстон Мини · Научим щенка смотреть</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#162f32;font:16px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1080px;padding:22px 24px;margin:auto}header,.spread,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #d6d7cd;padding-bottom:15px;margin-bottom:24px}.brand{display:flex;gap:10px;font-size:19px;align-items:center}.brand b{letter-spacing:-.7px}small,.k{font-size:12px;font-weight:650;letter-spacing:1.35px;text-transform:uppercase}.k{color:#38736a}.origin{font-size:14px;color:#476464;text-align:right}h1{font-size:clamp(28px,4vw,47px);letter-spacing:-1.6px;line-height:1.08;margin:7px 0 15px}p{margin:8px 0 14px}h2{font-size:22px;line-height:1.22;letter-spacing:-.55px;margin:6px 0 10px}.grid{display:grid;grid-template-columns:1.23fr 1fr;gap:16px}.panel{background:#fff;border-radius:22px;overflow:hidden;padding:24px}.stage{background:#112e31;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.state{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}.dot{background:#6b8887;width:10px;height:10px;border-radius:50%}body.on .dot{background:#82e1be;box-shadow:0 0 0 4px #80f3bd20}.angle{font:600 23px/1.2 ui-monospace,monospace;color:#f8cc77}#dog{width:100%;height:auto;max-height:335px;display:block;margin:auto;overflow:visible}.stage small{color:#bad0ce;font-size:10px}.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}@keyframes blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.05)}}#head,#eyes,#pupils,#earL,#earR{transition:transform .19s ease}#ticks{position:relative;background:repeating-linear-gradient(90deg,#668587 0px 1.5px,transparent 1.5px calc(100%/20));border-right:1px solid #668587;height:11px;margin:8px 3px}#tick{position:absolute;background:#f7ce77;left:50%;height:21px;width:4px;top:-5px;border-radius:3px;transition:left .2s}
+button{color:#172e31;background:#efefea;font:inherit;font-weight:650;border:0;border-radius:13px;min-height:44px;padding:10px 15px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #008889;outline-offset:3px}button:hover{filter:brightness(.955)}button:active{transform:scale(.97)}.green{background:#006b5b;color:white;flex:1}.buttons{margin-top:13px}#stop{background:#fae3d8;color:#8c4026}button:disabled{opacity:.52;cursor:default}.hint{font-size:14px;line-height:1.48;color:#516766}.guide{margin:0 0 15px;color:#496363;max-width:840px}.thumb{width:100%;display:flex;align-items:center;justify-content:center;aspect-ratio:16/8.4;background:#e8f0ea;border-radius:12px;position:relative;overflow:hidden;margin:16px 0}#mock{position:absolute;inset:0;cursor:ew-resize;touch-action:none;background:radial-gradient(#bfd3cd 1px,transparent 1.1px) 50% 50%/15px 15px}#mock:before{content:'';position:absolute;left:var(--gap,40%);right:var(--gap,40%);height:100%;background:#c9e6d994;border-left:1px dashed #7ba297;border-right:1px dashed #7ba297}
+#target{pointer-events:none;position:absolute;left:50%;top:50%;width:43px;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 5px #5d443530)}.range{width:100%;margin:2px 0 2px;accent-color:#007460;cursor:ew-resize}#video,#view{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}#camera{width:100%;background:#e2eee8;color:#165349;margin-top:8px}.message{font-size:14px;color:#8e3915}.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:23px 4px 8px}.foot p{font-size:14px;color:#516766;margin-top:4px}.foot b{font-size:15px}footer{font-size:12px;border-top:1px solid #d6d7cd;padding:13px 0;color:#526968}.liveHint{color:#668888;text-align:center;padding:12px}#camNote{margin:12px 0 0}.state{max-width:80%}.dot{flex-shrink:0}#view{background:#152c2d}#view:not([src]){display:none}[hidden]{display:none!important}
+@media(max-width:735px){main{padding:14px}.grid,.foot{grid-template-columns:1fr;gap:12px}.panel{padding:18px;border-radius:18px}#dog{max-height:218px}.thumb{max-height:210px;width:100%}.foot p{margin-bottom:3px}.origin{font-size:12px}.brand{font-size:17px}header{margin-bottom:14px}.guide{font-size:14px}.angle{font-size:20px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tuning{margin-top:15px;padding-top:12px;border-top:1px solid #e8e8de}.tuning label{font-size:14px;font-weight:600}.tuning output{font-weight:bold;font-variant-numeric:tabular-nums;color:#096153}
+@media(min-width:736px){.thumb{max-height:184px}.panel{padding:21px}#camNote{margin-top:9px}.tuning{margin-top:10px;padding-top:8px}.buttons{margin-top:10px}}
+</style></head>
+<body><main><header><div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#143a39" rx="12"/><path d="M7 12l6 17 7-11 7 11 6-17" stroke="#f8ca75" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Winston Mini</b></div><div class="origin" id="origin">Проба без покупок</div></header>
+<h1>Винстон, смотри!</h1><p class="guide" id="guide">Перетащи красный мяч. Посмотри, когда щенок поворачивается и когда остаётся на месте.</p>
+<div class="grid">
+<section class="panel stage"><div class="spread"><div class="state"><span class="dot"></span><span id="status">Жду команду</span></div><div class="angle" id="deg">0°</div></div>
+<svg id="dog" viewBox="0 0 480 320" role="img" aria-label="Модель головы робопса, взгляд и уши меняются вслед за целью">
+<defs><linearGradient id="fur" x1="0" x2="0.3" y1="0" y2="1"><stop stop-color="#ffe6aa"/><stop offset="1" stop-color="#ebad57"/></linearGradient><radialGradient id="spot"><stop stop-color="#245257"/><stop offset="1" stop-color="#112e31"/></radialGradient></defs>
+<ellipse cx="240" cy="161" rx="227" ry="155" fill="url(#spot)"/><g stroke="#64948c" fill="none" opacity=".35"><circle cx="240" cy="145" r="127" stroke-dasharray="3 7"/><path d="M42 154h45m306 0h45M56 145v18m369-18v18"/></g>
+<ellipse cx="240" cy="293" rx="122" ry="12" fill="#092126"/><rect x="160" y="266" width="160" height="24" rx="11" fill="#91aca7"/><rect x="160" y="260" width="160" height="22" rx="11" fill="#d2e0d9"/><rect x="194" y="199" width="92" height="70" rx="13" fill="#698883"/><rect x="187" y="243" width="106" height="16" rx="8" fill="#f46d4a"/><circle cx="240" cy="251" r="10" stroke="#b37c3a" stroke-width="2" fill="#ffcd69"/>
+<g id="head">
+<g id="earL"><path d="M179 74 Q120 13 96 24 Q77 34 85 115 L97 176 Q108 202 142 175Z" fill="#ca7846"/><path d="M148 87Q113 47 104 48Q95 61 113 150L142 153Z" fill="#70443d"/></g>
+<g id="earR"><path d="M301 74 Q360 13 384 24 Q403 34 395 115 L383 176 Q372 202 338 175Z" fill="#ca7846"/><path d="M332 87Q367 47 376 48Q385 61 367 150L338 153Z" fill="#70443d"/></g>
+<rect x="108" y="60" width="264" height="178" rx="78" fill="#a8673b"/><rect x="109" y="51" width="262" height="175" rx="78" fill="url(#fur)"/><path d="M219 54q21-5 41 0l-7 34h-27Z" fill="#fff3d4"/>
+<g id="eyes"><rect x="131" y="87" width="218" height="102" rx="50" fill="#f6c777"/><rect x="133" y="81" width="214" height="102" rx="50" fill="#12292f"/><path d="M158 105q13-15 41-14" stroke="#467177" fill="none" stroke-width="5" stroke-linecap="round"/>
+<g id="pupils" fill="#90efd1"><g class="eye"><rect x="179" y="112" width="24" height="40" rx="12"/><circle cx="194" cy="121" r="5" fill="#fff"/></g><g class="eye"><rect x="277" y="112" width="24" height="40" rx="12"/><circle cx="292" cy="121" r="5" fill="#fff"/></g></g><path d="M156 154h10m148 0h10" stroke="#ee9270" stroke-linecap="round" stroke-width="6"/>
+<rect x="183" y="164" width="114" height="73" rx="34" fill="#fff3d4"/><path d="M240 191v17m-20 1q10 13 20-1 10 14 20 1" stroke="#402e2c" fill="none" stroke-width="4" stroke-linecap="round"/><rect x="216" y="166" width="48" height="35" rx="16" fill="#172930"/><circle cx="240" cy="183" r="13" stroke="#628584" stroke-width="3" fill="#263e49"/><circle cx="240" cy="183" r="8" fill="#071923"/><circle cx="244" cy="179" r="3" fill="white"/></g></g>
+</svg>
+<div><div id="ticks"><div id="tick"></div></div><div class="spread"><small>−30°</small><small>Поворот в модели</small><small>+30°</small></div></div></section>
+<section class="panel"><div class="k" id="mode">01 / Проба мышкой</div><h2 id="title">Поймай мяч взглядом</h2>
+<div class="thumb"><span id="wait" class="liveHint" hidden>Камера выключена</span>
+<div id="mock"><svg id="target" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#df482e"/><path d="M5 10Q25 12 30 39M14 2Q43 17 36 33" stroke="#ff9d71" stroke-width="3" fill="none"/><circle cx="12" cy="11" r="4" fill="#ffb394"/></svg></div>
+<video id="video" muted autoplay playsinline hidden></video><img id="view" alt="Изображение с камеры"></div>
+<input class="range" id="range" type="range" min="-90" max="90" value="0" aria-label="Куда переместить мяч">
+<div class="buttons"><button id="start" class="green">Смотри</button><button id="stop">Стоп</button></div><button id="camera">Попробовать с веб-камерой</button>
+<div class="tuning"><label for="zone" class="spread">Зона покоя в центре кадра <output id="out">20%</output></label><input id="zone" type="range" class="range" min="5" max="50" value="20" step="5"></div>
+<p id="err" role="alert" class="message" hidden></p><p id="camNote" class="hint">Для пробы с камерой приготовь красный предмет. Подойдёт широкая деталь из красного PLA. Доступ запрашивается только по кнопке.</p></section></div>
+<div class="foot"><div><b>01 · Слева и справа</b><p id="step1">Сдвинь мяч к краям. Щенок должен посмотреть в ту же сторону.</p></div><div><b>02 · В центре</b><p>Измени зону покоя с 10% до 40%. Увеличь её, если взгляд дёргается около центра.</p></div><div><b>03 · Стоп</b><p id="step3">Нажми «Стоп». Взгляд вернётся в центр. Веб-камера отключится, если она была включена.</p></div></div>
+<footer id="foot">Всё работает на этом устройстве. Страница не сохраняет кадры. Число в градусах показывает расчётную команду для одной оси. Приводы не подключены.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const key='@@LOCAL_KEY@@',source='@@SOURCE@@',live=key[0]!=='@' && ['pi','pc'].includes(source);
+const states={left:'Смотрю влево',right:'Смотрю вправо',center:'Вижу по центру',lost:'Цель пропала',many:'Вижу несколько лиц',off:'Жду команду',wait:'Включаю камеру…'};
+let seq=0,mode='off',timer,stream,down=false;
+function pose(state,deg=0){
+ const t=deg/30;$('status').textContent=states[state];$('deg').textContent=(deg>0?'+':'')+deg+'°';
+ $('tick').style.left=(50+50*t)+'%';$('head').setAttribute('transform','translate('+(15*t)+' 0) rotate('+(3*t)+' 240 235)');
+ $('eyes').setAttribute('transform','translate('+(16*t)+' 0)');$('pupils').setAttribute('transform','translate('+(15*t)+' 0)');
+ $('earL').setAttribute('transform','rotate('+(t*11)+' 150 94)');$('earR').setAttribute('transform','rotate('+(t*11)+' 330 94)');
+ document.body.classList.toggle('on', ['left','right','center'].includes(state));
+}
+const zone=()=>Number($('zone').value);
+function point(x){let d=Math.abs(x)<=zone()/100?0:Math.sign(x)*Math.round(Math.min(1,Math.abs(x))*30);pose(d<0?'left':d>0?'right':'center',d)}
+function err(t=''){$('err').textContent=t;$('err').hidden=!t}
+function request(path,opt={}){return fetch('/'+path,{method:'POST',headers:{'X-Mini':key,'X-Zone':String(zone())},cache:'no-store',...opt})}
+function stop(){
+ const prev=mode;$('wait').textContent='Камера выключена';seq++;mode='off';clearTimeout(timer);down=false;
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ $('video').srcObject=null;$('video').hidden=true;$('view').removeAttribute('src');$('wait').hidden=!live;
+ if(prev==='server')request('stop',{keepalive:true}).catch(()=>{});
+ $('start').disabled=false;$('camera').disabled=false;$('range').hidden=live;$('mock').hidden=live;
+ if(!live){$('guide').textContent='Перетащи красный мяч. Посмотри, когда щенок поворачивается и когда остаётся на месте.';$('mode').textContent='01 / Проба мышкой';$('title').textContent='Поймай мяч взглядом';$('start').textContent='Смотри'}
+ pose('off')
+}
+$('zone').oninput=()=>{
+ $('out').textContent=zone()+'%';$('mock').style.setProperty('--gap',(50-zone()/2)+'%');if(mode==='demo')draw()
+};
+function draw(){
+ const x=Number($('range').value)/100;$('target').style.left=(50+50*x)+'%';
+ if(mode==='demo')point(x);
+}
+function demo(){if(live)return;stop();err();mode='demo';$('start').textContent='В центр';$('range').value=0;draw()}
+$('range').oninput=()=>{if(mode!=='demo'){let v=$('range').value;demo();$('range').value=v}draw()};
+function move(e){if(!down)return;let r=$('mock').getBoundingClientRect();$('range').value=Math.round(((e.clientX-r.left)/r.width-.5)*200);draw()}
+$('mock').onpointerdown=e=>{if(mode!=='demo')demo();down=true;$('mock').setPointerCapture(e.pointerId);move(e)};
+$('mock').onpointermove=move;$('mock').onpointerup=$('mock').onpointercancel=()=>{down=false};
+async function follow(){
+ stop();err();const i=seq;mode='server';$('start').disabled=true;pose('wait');$('wait').textContent='Первый кадр…';
+ async function next(){
+  try{
+   const r=await request('frame',{signal:AbortSignal.timeout(18000)});
+   if(!r.ok)throw Error('capture');
+   const d=await r.json(); if(i!==seq)return;
+   $('wait').hidden=true;$('view').src='data:image/jpeg;base64,'+d.img;pose(d.state,d.deg);
+   timer=setTimeout(next,125);
+  }catch(e){if(i===seq){stop();err('Нет кадра. Проверь сообщение в терминале и подключение камеры. Затем нажми «Смотри».')}}
+ }
+ next()
+}
+async function webcam(){
+ stop();err();const i=seq;mode='local';$('camera').disabled=true;pose('wait');
+ try{
+  const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480}},audio:false});
+  if(i!==seq){s.getTracks().forEach(t=>t.stop());return}
+  stream=s;const v=$('video');v.srcObject=stream;await v.play();if(i!==seq)return;
+  $('mock').hidden=true;$('range').hidden=true;v.hidden=false;
+  $('guide').textContent='Проведи одним красным предметом перед камерой. Убери остальные красные вещи из кадра.';$('title').textContent='Покажи красный предмет';$('mode').textContent='02 / Веб-камера';$('start').textContent='К мячу';
+  const c=document.createElement('canvas');c.width=128;c.height=96;const ctx=c.getContext('2d',{willReadFrequently:true});
+  function tick(){
+   if(i!==seq)return;
+   if(!s.getVideoTracks().some(t=>t.readyState==='live')){stop();err('Веб-камера отключена.');return}
+   ctx.drawImage(v,0,0,128,96);
+   const p=ctx.getImageData(0,0,128,96).data;
+   let count=0,x=0;
+   for(let j=0;j<p.length;j+=4){
+    const R=p[j],G=p[j+1],B=p[j+2];
+    if(R>108 && R>G*1.65 && R>B*1.5 && R-Math.max(B,G)>48){count++;x+=(j>>2)%128}
+   }
+   if(count<58)pose('lost');else point((x/count+.5)/64-1);
+   timer=setTimeout(tick,95)
+  }tick()
+ }catch(e){if(i===seq){stop();err('Камера недоступна. Открой скачанный HTML в Chrome или Edge, проверь разрешение камеры или попробуй с мышкой.')}}
+}
+$('stop').onclick=()=>{stop();err()};$('start').onclick=live?follow:demo;$('camera').onclick=webcam;
+if(live){
+ $('origin').textContent=source==='pi'?'Raspberry Pi · CSI':'ПК · Веб-камера';
+ $('guide').textContent='Нажми «Смотри». Держи лицо прямо, перемещайся влево и вправо. Ориентируйся по рамке на изображении с камеры.';
+ $('mode').textContent='OpenCV / одно лицо';$('title').textContent='Кадр с камеры';$('camera').hidden=true;
+ $('step1').textContent='Сместись в сторону. Направление должно совпасть с рамкой на экране. Изображение не зеркальное.';
+ $('step3').textContent='Выйди из кадра. Либо покажи два лица. Команда должна обнулиться. Нажми «Стоп» для отключения камеры.';
+ $('camNote').textContent='Зелёная рамка выделяет лицо. При нескольких лицах щенок ждёт. Личность человека не определяется.';
+ $('foot').textContent='Распознавание выполняется на '+(source==='pi'?'Raspberry Pi':'этом ПК')+'. Кадры выводятся в браузер без записи на диск. Поворот показан на экране. Сигнал на мотор не подаётся.';
+ stop()
+}else demo();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('pagehide',stop);
+</script></body></html>

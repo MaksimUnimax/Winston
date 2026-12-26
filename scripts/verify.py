@@ -43,6 +43,9 @@ def plate(filename, count):
 
 
 def main():
+    mini = ROOT / 'Winston-Mini'
+    package('Winston-Mini.zip', mini, 9)
+    plate(mini / 'Winston-Stand.3mf', 3)
     package('Paw160-kit.zip', ROOT / 'archive/Paw160', 14)
     package('Paw160-J16-kit.zip', ROOT, 76)
     plate(ROOT / 'archive/Paw160/Paw160-A1.3mf', 10)
