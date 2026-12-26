@@ -1,0 +1,12 @@
+# Preserve fabrication files and exported tables byte-for-byte.
+* text=auto eol=lf
+*.csv -text
+*.dxf -text
+*.step -text
+*.html -text
+*.stl binary
+*.blend binary
+*.3mf binary
+*.pdf binary
+*.zip binary
+*.png binary
